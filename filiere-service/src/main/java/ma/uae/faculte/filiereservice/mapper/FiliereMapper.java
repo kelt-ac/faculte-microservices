@@ -13,7 +13,7 @@ public class FiliereMapper {
         return entity;
     }
 
-    private void updateEntity(Filiere entity, RequestFiliereDto dto) {
+    public void updateEntity(Filiere entity, RequestFiliereDto dto) {
         entity.setCode(dto.code());
         entity.setLibelle(dto.libelle());
     }
