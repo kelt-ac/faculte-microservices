@@ -1,6 +1,6 @@
 package ma.uae.faculte.filiereservice.service;
 
-import ma.uae.faculte.filiereservice.dto.RequestFiliereDto;
+import jakarta.validation.Valid;
 import ma.uae.faculte.filiereservice.dto.ResponseFiliereDto;
 import ma.uae.faculte.filiereservice.entity.Filiere;
 import ma.uae.faculte.filiereservice.event.FiliereEvent;
@@ -14,8 +14,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.List;
-
-import static org.springframework.web.servlet.mvc.method.annotation.SseEmitter.event;
 
 @Service
 public class FiliereService {
@@ -40,7 +38,7 @@ public class FiliereService {
     }
 
     @Transactional
-    public ResponseFiliereDto create(RequestFiliereDto dto) {
+    public ResponseFiliereDto create(@Valid @org.jetbrains.annotations.UnknownNullability ResponseFiliereDto dto) {
         if (repository.existsByCode(dto.code())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Code deja utilise");
         }
@@ -50,7 +48,7 @@ public class FiliereService {
     }
 
     @Transactional
-    public ResponseFiliereDto update(Long id, RequestFiliereDto dto) {
+    public ResponseFiliereDto update(Long id, @Valid @org.jetbrains.annotations.UnknownNullability ResponseFiliereDto dto) {
         Filiere entity = find(id);
         if (repository.existsByCodeAndIdNot(dto.code(), id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Code deja utilise");
