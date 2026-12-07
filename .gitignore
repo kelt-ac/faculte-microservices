@@ -1,0 +1,17 @@
+# Clés RSA (secrets)
+**/keys/
+*.pem
+
+# Maven / Java
+targets/
+*.class
+*.log
+
+# IDE 
+.idea/
+*.iml
+.vscode/
+
+# Divers
+.env
+application-local.yml
