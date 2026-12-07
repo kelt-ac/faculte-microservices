@@ -1,6 +1,7 @@
 package ma.uae.faculte.filiereservice.controller;
 
 import jakarta.validation.Valid;
+import ma.uae.faculte.filiereservice.dto.RequestFiliereDto;
 import ma.uae.faculte.filiereservice.dto.ResponseFiliereDto;
 import ma.uae.faculte.filiereservice.service.FiliereService;
 import org.springframework.http.HttpStatus;
@@ -27,13 +28,14 @@ public class FiliereController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseFiliereDto create(@Valid @RequestBody ResponseFiliereDto dto) {
+    public ResponseFiliereDto create(@Valid @RequestBody RequestFiliereDto dto) {
         return service.create(dto);
+
     }
 
     @PutMapping("/{id}")
     public ResponseFiliereDto update(@PathVariable Long id,
-                                     @Valid @RequestBody ResponseFiliereDto dto) {
+                                     @Valid @RequestBody RequestFiliereDto dto) {
         return service.update(id, dto);
     }
 

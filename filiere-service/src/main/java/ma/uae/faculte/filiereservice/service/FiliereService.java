@@ -1,6 +1,7 @@
 package ma.uae.faculte.filiereservice.service;
 
 import jakarta.validation.Valid;
+import ma.uae.faculte.filiereservice.dto.RequestFiliereDto;
 import ma.uae.faculte.filiereservice.dto.ResponseFiliereDto;
 import ma.uae.faculte.filiereservice.entity.Filiere;
 import ma.uae.faculte.filiereservice.event.FiliereEvent;
@@ -38,7 +39,7 @@ public class FiliereService {
     }
 
     @Transactional
-    public ResponseFiliereDto create(@Valid @org.jetbrains.annotations.UnknownNullability ResponseFiliereDto dto) {
+    public ResponseFiliereDto create(RequestFiliereDto dto) {
         if (repository.existsByCode(dto.code())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Code deja utilise");
         }
@@ -48,7 +49,7 @@ public class FiliereService {
     }
 
     @Transactional
-    public ResponseFiliereDto update(Long id, @Valid @org.jetbrains.annotations.UnknownNullability ResponseFiliereDto dto) {
+    public ResponseFiliereDto update(Long id, RequestFiliereDto dto) {
         Filiere entity = find(id);
         if (repository.existsByCodeAndIdNot(dto.code(), id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Code deja utilise");
